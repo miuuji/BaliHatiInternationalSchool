@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Bali Hati International School</title>
+<style>
+body{
+  margin:0;
+  font-family:Arial, Helvetica, sans-serif;
+  background:#f5f8fc;
+  color:#1f2933;
+}
+
+/* NAVBAR */
+.nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 60px;
+}
+.nav a{
+  text-decoration:none;
+  margin:0 14px;
+  color:#1f2933;
+  font-weight:500;
+}
+.nav .btn{
+  background:#111827;
+  color:white;
+  padding:10px 18px;
+  border-radius:20px;
+}
+
+/* HERO */
+.hero{
+  margin:30px 60px;
+  padding:60px;
+  background:linear-gradient(135deg,#d9f0ff,#eef7ff);
+  border-radius:30px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.hero-text{
+  max-width:45%;
+}
+.hero-text h1{
+  font-size:48px;
+  margin:16px 0;
+}
+.hero-text p{
+  font-size:15px;
+}
+.hero img{
+  width:45%;
+}
+.hero .blue-btn{
+  background:#2563eb;
+  color:white;
+  padding:12px 22px;
+  border-radius:20px;
+  text-decoration:none;
+  display:inline-block;
+  margin-top:20px;
+}
+
+/* DESTINATIONS / PROGRAMS */
+.section{
+  padding:60px;
+}
+.cards{
+  display:flex;
+  gap:24px;
+}
+.card{
+  background:white;
+  border-radius:22px;
+  padding:14px;
+  width:30%;
+  cursor:pointer;
+}
+.card img{
+  width:100%;
+  border-radius:18px;
+}
+.card span{
+  display:inline-block;
+  margin-top:8px;
+  font-weight:bold;
+}
+
+/* FEATURE STRIP */
+.features{
+  display:flex;
+  justify-content:center;
+  gap:30px;
+  margin-top:40px;
+}
+.feature{
+  background:white;
+  padding:30px;
+  border-radius:22px;
+  width:220px;
+  text-align:center;
+}
+.feature.blue{
+  background:#2563eb;
+  color:white;
+}
+
+/* BANNER */
+.banner{
+  margin:60px;
+  padding:40px;
+  background:white;
+  border-radius:30px;
+  display:flex;
+  align-items:center;
+  gap:40px;
+}
+.banner img{
+  width:40%;
+  border-radius:22px;
+}
+.banner h1{
+  font-size:36px;
+}
+
+/* MODAL */
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.6);
+  justify-content:center;
+  align-items:center;
+}
+.modal-box{
+  background:white;
+  width:70%;
+  max-width:800px;
+  padding:30px;
+  border-radius:26px;
+}
+.modal-box img{
+  width:100%;
+  border-radius:18px;
+  margin-top:14px;
+}
+.close{float:right;cursor:pointer;font-weight:bold;}
+</style>
+</head>
+
+<body>
+
+<div class="nav">
+  <b>Bali Hati International School</b>
+  <div>
+    <a href="#" onclick="openInfo('about')">About</a>
+    <a href="#programs">Programs</a>
+    <a href="#" onclick="openInfo('admissions')">Admissions</a>
+    <a href="#" onclick="openInfo('contact')">Contact</a>
+    <a class="btn" href="https://www.balihati.sch.id">Enroll</a>
+  </div>
+</div>
+</div>
+
+<div class="hero">
+  <div class="hero-text">
+    <p>ELEVATE YOUR LEARNING JOURNEY</p>
+    <h1>Experience The Joy<br>Of Learning</h1>
+    <p>Bali Hati International School nurtures curiosity, character, and global citizenship in every learner.</p>
+    <a class="blue-btn" href="#programs">Explore Programs</a>
+  </div>
+  <img src="https://static.bali.live/uploads/53221/4b99dc3e-c7b8-44c6-b555-743cedf5e348.jpeg">
+</div>
+
+<div class="section" id="programs">
+  <h2>Our Programs</h2>
+  <p>Click a program to discover more.</p>
+
+  <div class="cards">
+    <div class="card" onclick="openModal('early')">
+      <img src="test.png">
+      <span>Passion & Talent Test</span>
+    </div>
+    <div class="card" onclick="openModal('primary')">
+      <img src="Swimming.png">
+      <span>Swimming</span>
+    </div>
+    <div class="card" onclick="openModal('secondary')">
+      <img src="Nanyanglecture.png">
+      <span>Study Tour</span>
+    </div>
+  </div>
+</div>
+
+<div class="section" style="text-align:center;">
+  <h2>Journey To Lifelong Learning</h2>
+  <div class="features">
+    <div class="feature">Discover Talents</div>
+    <div class="feature blue">Learn With Purpose</div>
+    <div class="feature">Achieve Excellence</div>
+  </div>
+</div>
+
+<div class="banner">
+  <img src="school.jpg">
+  <div>
+    <h1>DO THE BEST, BE THE BEST WITH BALI HATI INTERNATIONAL SCHOOL</h1>
+    <p>At Bali Hati International School, we nurture more than academic success — we shape confident, compassionate, and resilient individuals ready for the future. Give your child the opportunity to grow intellectually and personally in a supportive global learning community. Join us in building their path to lifelong success.</p>
+    <a class="blue-btn" href="https://www.balihati.sch.id">Join Bali Hati</a>
+  </div>
+</div>
+
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <span class="close" onclick="closeModal()">X</span>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<div class="modal" id="infoModal">
+  <div class="modal-box">
+    <span class="close" onclick="closeInfo()">X</span>
+    <div id="infoContent"></div>
+  </div>
+</div>
+
+<script>
+function openModal(p){
+  let c="";
+  if(p==='early'){
+    c="<h2>Passion & Talent Test</h2> <p> A guided assessment that helps students discover strengths and choose academic majors suited to their interests and abilities.</p><img src='antonio.png'>";
+  }
+  if(p==='primary'){
+    c="<h2>Swimming</h2> <p> Dive into confidence and wellness with swimming activities that promote fitness, discipline, and enjoyment.</p><img src='PE.png'>";
+  }
+  if(p==='secondary'){
+    c="<h2>Study Tour</h2> <p> Discover global opportunities through overseas study tours that inspire ambition, independence, and future planning.</p> <img src= 'Airport.png'>";
+  }
+  document.getElementById('modalContent').innerHTML=c;
+  document.getElementById('modal').style.display='flex';
+}
+function openInfo(type){
+  let t="";
+   if(type==='about'){
+    t = "<h2>About Bali Hati International School</h2>"
+      + "<p>Bali Hati International School is committed to holistic education that balances academics, character, creativity, and global awareness. Our diverse community nurtures confident and compassionate learners.</p>"
+      + "<img src='teachers.jpg'>";
+  }
+  if(type==='admissions'){
+    t="<h2>Admissions</h2><p>We welcome families who value meaningful learning. Our admissions process includes school tours, student assessments, and family interviews to ensure the best learning environment.</p><img src='Schooladmission.png' style='width:450px;'>";
+  
+  }
+  if(type==='contact'){
+    t="<h2>Contact Us</h2><p>Feel free to contact us here!</p><img src='Contact.png' style='width:200x; height:500px;'>";
+  }
+  document.getElementById('infoContent').innerHTML=t;
+  document.getElementById('infoModal').style.display='flex';
+}
+function closeInfo(){document.getElementById('infoModal').style.display='none';}
+
+function closeModal(){document.getElementById('modal').style.display='none';}
+</script>
+
+</body>
+</html>
